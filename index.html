@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Chess puzzles</title>
+    <meta name="description" content="Chess puzzles that work without a connection." />
+    <meta name="theme-color" content="#161512" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Puzzles" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  </head>
+  <body>
+    <main id="app">
+      <header>
+        <h1>Chess puzzles</h1>
+        <p class="rating">Rating <strong id="rating">1500</strong><span id="delta"></span></p>
+      </header>
+      <div class="board-wrap">
+        <div id="board"></div>
+        <div id="promotion-shade" hidden></div>
+        <div id="promotion" class="cg-wrap" hidden></div>
+      </div>
+      <section class="panel">
+        <div id="status" role="status">
+          <p id="status-title">Loading puzzles</p>
+          <p id="status-detail"></p>
+        </div>
+        <p id="meta"></p>
+        <div class="actions">
+          <button id="hint" type="button" disabled>Get a hint</button>
+          <button id="solution" type="button" disabled>View solution</button>
+          <button id="next" type="button" hidden>Next puzzle</button>
+        </div>
+        <footer>
+          <span id="offline"></span>
+          <span id="score"></span>
+        </footer>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
