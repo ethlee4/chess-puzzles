@@ -145,7 +145,7 @@ footer {
   background: none;
 }
 .modes button[aria-pressed='true'] { color: var(--strong); background: var(--raised); }
-header { align-items: center; padding-block: 10px; }
+header { align-items: center; flex-wrap: wrap; row-gap: 4px; padding-block: 10px; }
 #wood-head { white-space: nowrap; }
 #wood-count { color: var(--dim); font-size: 0.875rem; }
 

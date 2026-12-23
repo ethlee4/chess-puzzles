@@ -17,11 +17,11 @@
       <header>
         <h1 class="sr-only">Chess puzzles</h1>
         <nav class="modes" aria-label="Mode">
-          <button id="mode-rated" type="button" aria-pressed="true">Puzzles</button>
+          <button id="mode-rated" type="button" aria-pressed="true">Rated</button>
           <button id="mode-wood" type="button" aria-pressed="false">Woodpecker</button>
         </nav>
         <p class="rating" id="rated-head">Rating <strong id="rating">1500</strong><span id="delta"></span></p>
-        <p class="rating" id="wood-head" hidden><span id="wood-count"></span> <strong id="wood-clock"></strong></p>
+        <p class="rating" id="wood-head" hidden><span id="wood-count" aria-label="Puzzle in this cycle"></span> <strong id="wood-clock"></strong></p>
       </header>
       <div class="board-wrap">
         <div id="board"></div>

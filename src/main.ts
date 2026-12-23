@@ -321,9 +321,9 @@ function updateWoodHead(): void {
   }
   const t = totals(c);
   const n = Math.min(t.done + (woodLive ? 1 : 0), c.order.length);
-  $('wood-count').textContent = `Cycle ${wood.cycles.length} · ${n}/${c.order.length}`;
+  $('wood-count').textContent = `${n}/${c.order.length}`;
   $('wood-clock').textContent = clock(t.ms + (woodLive ? clockNow() : 0));
-  scoreEl.textContent = t.done ? `${percent(t.ok, t.done)} solved first try` : '';
+  scoreEl.textContent = `Cycle ${wood.cycles.length}` + (t.done ? ` · ${percent(t.ok, t.done)} first try` : '');
 }
 
 /** Next puzzle in the open cycle, or the results when it's over. */
