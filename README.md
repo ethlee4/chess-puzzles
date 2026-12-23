@@ -25,6 +25,6 @@ Vercel detects Vite and needs no settings.
 ## Credits
 
 - Puzzles: [Lichess open database](https://database.lichess.org/#puzzles), CC0. This subset came from [chess-tutor-harness](https://github.com/UtsavMurarka/chess-tutor-harness).
-- Board: [chessground](https://github.com/lichess-org/chessground), GPL-3.0-or-later. The built app includes it, so the app as a whole is distributed under the GPL (see `COPYING`). `LICENSE` (Apache-2.0) covers this repo's own code.
+- Board: [chessground](https://github.com/lichess-org/chessground), GPL-3.0-or-later, so this app is too (see `LICENSE`).
 - Rules: [chess.js](https://github.com/jhlywa/chess.js), BSD-2-Clause.
 - Pieces (and the icon): Colin M.L. Burnett, via chessground.
