@@ -132,3 +132,56 @@ footer {
   .actions button { padding: 0 6px; font-size: 0.875rem; }
   h1 { font-size: 1rem; }
 }
+
+/* Mode tabs in the header. */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.modes { display: flex; gap: 4px; }
+.modes button {
+  flex: none;
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 0.9375rem;
+  color: var(--dim);
+  background: none;
+}
+.modes button[aria-pressed='true'] { color: var(--strong); background: var(--raised); }
+header { align-items: center; padding-block: 10px; }
+#wood-head { white-space: nowrap; }
+#wood-count { color: var(--dim); font-size: 0.875rem; }
+
+/* Woodpecker set-up and results. On a phone it replaces the board. */
+#wood-home { padding: 4px 16px 16px; }
+#wood-home > div { display: flex; flex-direction: column; gap: 14px; }
+#wood-home h2 { font-size: 1.25rem; color: var(--strong); }
+.note { font-size: 0.875rem; color: var(--dim); }
+.field { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.field > span { font-weight: 600; color: var(--strong); }
+.stepper, .choice { display: flex; align-items: center; gap: 6px; }
+.stepper button, .choice button { flex: none; min-width: 48px; padding: 0 12px; }
+.stepper strong { min-width: 3.5ch; text-align: center; font-size: 1.125rem; color: var(--strong); font-variant-numeric: tabular-nums; }
+.choice button[aria-pressed='true'] { background: var(--go); }
+button.go { flex: none; background: var(--go); }
+button.go:hover { background: #5a8d1c; }
+button.link {
+  flex: none;
+  min-height: 36px;
+  padding: 0;
+  background: none;
+  color: var(--dim);
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+button.link:hover { background: none; color: var(--text); }
+#cycles { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.9375rem; }
+#cycles th { text-align: left; font-weight: 600; color: var(--dim); font-size: 0.8125rem; padding: 4px 6px 4px 0; }
+#cycles td { padding: 6px 6px 6px 0; border-top: 1px solid var(--raised); }
+#app.home .panel, #app.home .board-wrap { display: none; }
+#app.home #wood-home { display: block !important; }
+footer #pause { margin-left: auto; font-size: 0.8125rem; min-height: 0; }
+
+@media (min-width: 800px), (orientation: landscape) and (max-height: 520px) {
+  /* Wide screens keep the board in view beside the set-up. */
+  #app.home .board-wrap { display: block; opacity: 0.35; pointer-events: none; }
+  #wood-home { grid-column: 2; grid-row: 2; background: var(--panel); border-radius: 0 0 4px 4px; padding: 16px; overflow-y: auto; max-height: calc(var(--board) - 64px); }
+}

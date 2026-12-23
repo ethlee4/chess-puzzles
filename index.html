@@ -15,14 +15,51 @@
   <body>
     <main id="app">
       <header>
-        <h1>Chess puzzles</h1>
-        <p class="rating">Rating <strong id="rating">1500</strong><span id="delta"></span></p>
+        <h1 class="sr-only">Chess puzzles</h1>
+        <nav class="modes" aria-label="Mode">
+          <button id="mode-rated" type="button" aria-pressed="true">Puzzles</button>
+          <button id="mode-wood" type="button" aria-pressed="false">Woodpecker</button>
+        </nav>
+        <p class="rating" id="rated-head">Rating <strong id="rating">1500</strong><span id="delta"></span></p>
+        <p class="rating" id="wood-head" hidden><span id="wood-count"></span> <strong id="wood-clock"></strong></p>
       </header>
       <div class="board-wrap">
         <div id="board"></div>
         <div id="promotion-shade" hidden></div>
         <div id="promotion" class="cg-wrap" hidden></div>
       </div>
+      <section id="wood-home" hidden>
+        <div id="wood-setup" hidden>
+          <h2>Woodpecker</h2>
+          <p>Solve one fixed set of easier puzzles, then solve the same set again, faster each cycle, until the patterns are instant.</p>
+          <div class="field">
+            <span>Puzzle rating</span>
+            <div class="stepper">
+              <button id="target-down" type="button" aria-label="Easier">−</button>
+              <strong id="target">1200</strong>
+              <button id="target-up" type="button" aria-label="Harder">+</button>
+            </div>
+          </div>
+          <p class="note" id="target-note"></p>
+          <div class="field">
+            <span>Set size</span>
+            <div class="choice" id="size-choice"></div>
+          </div>
+          <button id="build" class="go" type="button">Build my set</button>
+        </div>
+        <div id="wood-summary" hidden>
+          <h2>Your Woodpecker set</h2>
+          <p id="set-desc"></p>
+          <p class="note" id="set-mix"></p>
+          <table id="cycles">
+            <thead><tr><th>Cycle</th><th>Done</th><th>First try</th><th>Time</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="note" id="wood-advice"></p>
+          <button id="wood-go" class="go" type="button">Start cycle 1</button>
+          <button id="rebuild" class="link" type="button">Build a new set</button>
+        </div>
+      </section>
       <section class="panel">
         <div id="status" role="status">
           <p id="status-title">Loading puzzles</p>
@@ -37,6 +74,7 @@
         <footer>
           <span id="offline"></span>
           <span id="score"></span>
+          <button id="pause" class="link" type="button" hidden>Pause cycle</button>
         </footer>
       </section>
     </main>
